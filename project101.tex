@@ -1,0 +1,152 @@
+\documentclass[12pt]{article}
+% Please leave at 12pt to make it easier for me to read!
+
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{graphicx}
+\usepackage[usenames,dvipsnames]{color}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+% Please leave margins at least 2cm
+\setlength{\parindent}{0cm}
+%\setlength{\parskip}{0mm}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\textbf{Projects in Mathematics: proof techniques project}
+
+\textbf{Yuchen Sun; 24220003069} \hfill \today
+% Enter your name and student ID above!
+
+\vspace{2mm}\hrule\vspace{-3mm}
+
+% Your first proof should be a proof by contradiction.
+\subsubsection*{Proof by contradiction: Exercise 40}
+
+\begin{theorem}
+For any integer m, if $m^2$ is an even integer, then m is also an even integer.
+\end{theorem}
+
+\begin{proof}
+
+We shall prove this statement by contradiction.
+
+Assume that the theorem is false. This means there exists an integer $m$ such that $m^2$ is even, but $m$ is odd.
+
+By the definition of an odd integer, we can write $m = 2k + 1$ for some integer $k$.
+Now, we square $m$:
+\begin{align}
+m^2 &= (2k + 1)^2 \notag \\
+    &= (2k + 1)(2k + 1) \notag \\
+    &= 4k^2 + 4k + 1 \notag \\
+    &= 2(2k^2 + 2k) + 1 \label{eq:odd-form}.
+\end{align}
+Let $q = 2k^2 + 2k$. Since $k$ is an integer, $q$ must also be an integer.
+From equation~\eqref{eq:odd-form}, we can write $m^2 = 2q + 1$, which, by definition, means that $m^2$ is an odd integer.
+
+This contradicts our initial assumption that $m^2$ is an even integer.
+Since our assumption that ``$m$ is odd'' leads to a contradiction, this assumption must be false. Therefore, $m$ must be an even integer.
+\end{proof}
+
+\vspace{2mm}\hrule\vspace{-3mm}
+
+% Your second proof should use a different technique.
+%
+% Replace the text "Proof by another technique: Exercise 456" to indicate
+% which technique and exercise you have chosen.
+\subsubsection*{Proof by cases: Exercise 35}
+
+\begin{theorem}
+For any integer $m$, the product $m(m + 3)$ is an even integer.
+\end{theorem}
+
+\begin{proof}
+We will prove this by considering two cases for the integer $m$:
+\begin{enumerate}
+    \item $m$ is even
+    \item $m$ is odd
+\end{enumerate}
+These two cases cover all possible integers.
+
+\textbf{Case 1: $m$ is even.}
+
+By the definition of an even integer, we can let $m = 2k$ for some integer $k$. Substituting this into the expression, we now get
+\begin{align*}
+m(m + 3) &= (2k)(2k + 3) \\
+         &= 2[k(2k + 3)].
+\end{align*}
+Let $q = k(2k + 3)$. Since $k$ is an integer, $q$ is also an integer.
+Thus, $m(m + 3) = 2q$, which shows that the product is a multiple of 2 and is therefore even.
+
+\textbf{Case 2: $m$} is \textbf{odd}.
+
+By the definition of an odd integer, we can let $m = 2k + 1$ for some integer $k$.
+Now consider the term $(m+3)$, we have
+\begin{align*}
+m + 3 &= (2k + 1) + 3 \\
+      &= 2k + 4 \\
+      &= 2(k + 2).
+\end{align*}
+So the full expression is
+\[ m(m+3) = (2k+1)[2(k+2)] = 2[(2k+1)(k+2)]. \]
+Let $r = (2k+1)(k+2)$. Since $k$ is an integer, $r$ is also an integer.
+Thus, $m(m + 3) = 2r$, which shows that the product is a multiple of 2 and is therefore even.
+
+Since the statement holds true for both cases, we conclude that $m(m + 3)$ is an even integer for any integer $m$.
+\end{proof}
+\vspace{2mm}\hrule\vspace{-3mm}
+
+% Your second proof should use a different technique.
+%
+% Replace the text "Proof by yet another technique: Exercise 789" to indicate
+% which technique and exercise you have chosen.
+\subsubsection*{Proof by induction: Exercise 71}
+
+\begin{theorem}
+For any integer $n \geq 1$, the sum of the first $n$ positive integers is given by the formula:
+\begin{equation}\label{eq:sum-formula}
+\sum_{i=1}^{n} i = 1 + 2 + \dots + n = \frac{n(n+1)}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We shall prove this theorem using the principle of mathematical induction.
+
+\textbf{Base Case:}
+
+First, we should test the statement for the smallest possible value, $n=1$.
+For $n=1$, the left-hand side of equation~\eqref{eq:sum-formula} is $1$. While the right-hand side is $\frac{1(1+1)}{2} = \frac{2}{2} = 1$.
+Since both sides are equal, the statement is indeed true for $n=1$.
+
+\textbf{Inductive Hypothesis:}
+
+Assume that the statement is true for some arbitrary integer $k \geq 1$. That is, we assume
+\begin{equation}\label{eq:inductive-hypothesis}
+1 + 2 + \dots + k = \frac{k(k+1)}{2}.
+\end{equation}
+
+\textbf{Inductive Step:}
+
+Now we must prove that the statement is also true for $n = k+1$, that is to say we need to show that
+\begin{equation}\label{eq:goal}
+1 + 2 + \dots + k + (k+1) = \frac{(k+1)((k+1)+1)}{2} = \frac{(k+1)(k+2)}{2}.
+\end{equation}
+Starting with the left-hand side of equation~\eqref{eq:goal}, we have
+\begin{align}
+\text{Left} &= (1 + 2 + \dots + k) + (k+1) \notag \\
+           &= \left(\frac{k(k+1)}{2}\right) + (k+1) \quad \text{(by equation~\eqref{eq:inductive-hypothesis})} \notag \\
+           &= \frac{k(k+1)}{2} + \frac{2(k+1)}{2} \notag \\
+           &= \frac{k(k+1) + 2(k+1)}{2} \notag \\
+           &= \frac{(k+1)(k+2)}{2} \notag \\
+           &= \text{Right}. \notag
+\end{align}
+Thus, we have shown that if the statement is true for $n=k$, it holds true for $n=k+1$ as well.
+
+Therefore, by the principle of mathematical induction, the theorem is true for all integers $n \geq 1$.
+\end{proof}
+
+
+
+ 
+\end{document}
